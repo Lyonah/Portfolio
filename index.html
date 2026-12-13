@@ -12,33 +12,54 @@
 .profile-degree .pnu-watermark{z-index:0;top:50%;transform:translateY(-50%);opacity:.52}
 .profile-degree > :is(span,h3,p){position:relative;z-index:1}
 html[data-palette="09"][data-theme="dark"]{
-  --bg:#701e33;
-  --panel:#934058;
-  --ink:#fff4fa;
-  --text:#fff4fa;
-  --muted:#f7e3f0;
-  --line:#e2a5b5;
-  --deep:#612135;
-  --mid:#b85570;
-  --shine:#ffe2e9;
-  --rose:#f7bfd0;
-  --mint:#c7738a;
-  --lemon:#f3b9c8;
+  --bg:#351925;
+  --panel:#542a40;
+  --line:#aa6985;
+  --ink:#fff1f7;
+  --text:#fff1f7;
+  --muted:#f0dbe9;
+  --shine:#ffc7da;
+  --deep:#823451;
+  --mid:#aa3759;
+  --rose:#ffc7da;
+  --mint:#aa6985;
+  --lemon:#ffc7da;
 }
 html[data-theme="dark"] body{
-  background:var(--bg);
+  background:radial-gradient(ellipse at 86% 23%,#aa3759 0%,transparent 42%),
+             radial-gradient(ellipse at 10% 75%,#66273c 0%,transparent 43%),var(--bg);
+  background-attachment:fixed;
 }
-html[data-theme="dark"] .profile-card .profile-degree{
-  background:linear-gradient(135deg,#8c324a,#a44c63);
+html[data-theme="dark"] .site-nav{
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(16px);
+}
+html[data-theme="dark"] .hero .btn:not(.alt),
+html[data-theme="dark"] .contact-buttons a:first-child{
+  color:var(--bg);
+  background:var(--shine);
+  border-color:var(--shine);
+}
+html[data-theme="dark"] .hero .btn.alt{
+  color:var(--ink);
+  background:transparent;
+  border:1px solid var(--shine);
+}
+html[data-theme="dark"] .profile-card .profile-degree,
+html[data-theme="dark"] .folder-work .folder .front{
+  background:linear-gradient(135deg,#823451,#a64664);
+}
+html[data-theme="dark"] .folder-work .folder .front,
+html[data-theme="dark"] .folder-work .folder .back,
+html[data-theme="dark"] .folder-work .folder .back::before{
+  border-color:var(--line);
 }
 html[data-theme="dark"] .folder-work .folder .back,
 html[data-theme="dark"] .folder-work .folder .back::before{
-  background:#8f3a51;
-  border-color:var(--line);
+  background:var(--panel);
 }
-html[data-theme="dark"] .folder-work .folder .front{
-  background:linear-gradient(145deg,#973b54,#b45d75);
-  border-color:var(--line);
+html[data-palette="09"][data-theme="dark"] .glass-art img{
+  filter:url(#arrow091) brightness(.9);
 }
 html[data-theme="dark"] body[data-layout="gallery"] .folder-work .project>.meta{
   color:var(--muted);
