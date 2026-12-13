@@ -31,7 +31,7 @@
 <div class="about-intro"><div>
 <p class="about-title">I build applications with a focus on usability and thoughtful design.</p>
 <p class="about-copy">I work with Java and Python and use HTML, CSS, and JavaScript for web development. I also develop games in Unity.</p>
-</div><aside class="about-note profile-card"><div class="profile-degree"><span>EDUCATION</span><h3>Information Technology</h3></div><div class="profile-interests"><h4>Interests</h4><ul><li>Software development</li><li>User interface design</li><li>Game development</li><li>Applied AI</li></ul></div></aside></div></section>
+</div><aside class="about-note profile-card"><div class="profile-degree"><img class="pnu-watermark" src="./portfolio-assets/dc32ebe475a8e26c.svg" alt=""><span>EDUCATION</span><h3>Information Technology</h3></div><div class="profile-interests"><h4>Interests</h4><ul><li>Software development</li><li>User interface design</li><li>Game development</li><li>Applied AI</li></ul></div></aside></div></section>
 <section id="projects" class="folder-work" data-card="2"><div class="top" aria-label="Selected work"><span>SELECTED WORK</span></div><div class="work-inner"><div class="stage"><div class="folder"><div class="back"></div><div class="front"></div><div class="tab"></div><div class="label"><h1>Ideas, <em>unpacked.</em></h1><p>A few projects I’ve helped bring to life.</p></div></div></div><div class="grid"><article class="project" style="--angle:-3deg" id="mawrooth"><button class="project-cover cover mawrooth maw-open maw-cover" type="button" aria-haspopup="dialog" aria-controls="detail" aria-label="Read the Mawrooth project story"><img src="./portfolio-assets/mawrooth-logo.webp" alt="Mawrooth logo"><span>AI · Saudi Heritage</span></button><h3>Mawrooth | مَوروث</h3><p class="meta">Team project · Arabathon</p><p>A team project exploring how AI can make Saudi Nabati poetry more accessible through explanations and visual interpretations. Presented at Arabathon 2026, where our team received an award recognizing its creativity and innovation.</p><ul class="chips"><li>AI</li><li>Saudi Heritage</li><li>Teamwork</li></ul><button class="maw-open story-open" type="button" aria-haspopup="dialog" aria-controls="detail">Explore project ↗</button></article><article class="project" style="--angle:2deg" id="mirsad"><button class="md-open md-cover" type="button" aria-haspopup="dialog" aria-controls="mirsad-detail"><img src="./portfolio-assets/cffd6d390fda20cd.webp" alt="Mirsad eye and Arabic wordmark"><b class="mirsad-word" lang="ar" dir="rtl">مِرصاد</b><span>IT SUPPORT · WEB APPLICATION</span></button><h3>Mirsad | مِرصاد</h3><p class="meta">Arabic IT support platform</p><p>An Arabic IT support platform that helps employees report issues and track progress, while technicians and administrators manage the support workflow.</p><ul class="chips"><li>Web Development</li><li>Supabase</li><li>Arabic RTL</li></ul><button class="md-open" aria-haspopup="dialog" aria-controls="mirsad-detail" type="button">Explore project &amp; demo ↗</button></article><article class="project" style="--angle:-2deg" id="food"><div class="project-cover cover food" aria-label="Online Food Order System project title"><span class="cover-category">Java · OOP</span><strong>PIXEL BITE</strong><span class="coverline">LEVEL UP YOUR MEAL.</span></div><h3>PIXEL BITE</h3><p class="meta">JavaFX · Food Ordering System</p><p>An application for browsing food items, viewing calorie information, and placing orders.</p><ul class="chips"><li>Java</li><li>OOP</li></ul><button class="pb-open" type="button" aria-haspopup="dialog" aria-controls="food-detail">Explore project ↗</button></article></div></div></section>
 
   
@@ -279,19 +279,26 @@ modal.addEventListener('click',e=>{if(e.target===modal){const b=modal.getBoundin
  const source=document.querySelector('.glass-art picture source[type="image/webp"]');
  if(!nameLink||!source)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let artwork, previousUrl, timer, pending=false;
- function replay(){
+ const originalSource=source.srcset;
+ let artwork, previousUrl, timer, pending=false, replayId=0;
+ async function replay(){
   pending=false;
   if(reduced.matches)return;
-  if(!artwork){
-   const encoded=source.srcset.split(',')[1];
-   if(!encoded)return;
-   artwork=new Blob([Uint8Array.from(atob(encoded),character=>character.charCodeAt(0))],{type:'image/webp'});
+  const id=++replayId;
+  try{
+   artwork??=fetch(originalSource).then(response=>{
+    if(!response.ok)throw new Error('Animated artwork unavailable');
+    return response.blob();
+   });
+   const image=await artwork;
+   if(id!==replayId||pending||reduced.matches)return;
+   const nextUrl=URL.createObjectURL(image);
+   source.srcset=nextUrl;
+   if(previousUrl)URL.revokeObjectURL(previousUrl);
+   previousUrl=nextUrl;
+  }catch{
+   artwork=undefined;
   }
-  const nextUrl=URL.createObjectURL(artwork);
-  source.srcset=nextUrl;
-  if(previousUrl)URL.revokeObjectURL(previousUrl);
-  previousUrl=nextUrl;
  }
  function afterScroll(){
   clearTimeout(timer);
