@@ -1,342 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-palette="09" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Portfolio – Layan Abdullah Alhendi</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500&display=swap">
-
-<style>
-:root{
-  --bg:#FFF1EE; --panel:#FFFFFF; --ink:#5B2A3C; --text:#6B4452; --muted:#9A7280; --line:#F6D3CE;
-  --pink:#F49AB4; --lemon:#FFCBA4; --mint:#FFB59B; --violet:#C0486E;
-  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
-  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--bg:#2A1620;--panel:#3A1F2C;--ink:#FFE9E4;--text:#EBCFD0;--muted:#C79AA6;--line:#5A3341;--pink:#E58AA6;--lemon:#F5B58A;--mint:#D98B73;--violet:#F08FB0;color-scheme:dark}
-}
-:root[data-theme="dark"]{--bg:#2A1620;--panel:#3A1F2C;--ink:#FFE9E4;--text:#EBCFD0;--muted:#C79AA6;--line:#5A3341;--pink:#E58AA6;--lemon:#F5B58A;--mint:#D98B73;--violet:#F08FB0;color-scheme:dark}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body);overflow-x:hidden;
-  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-a{color:var(--violet)}
-a:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:6px}
-.wrap{max-width:900px;margin:0 auto;padding:0 22px;position:relative}
-#bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:4px;width:0;background:linear-gradient(90deg,var(--pink),var(--lemon),var(--mint));z-index:20}
-nav{display:flex;gap:6px;flex-wrap:wrap;padding:20px 0}
-nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:6px 14px;border-radius:999px;transition:background .25s,transform .25s}
-nav a:hover{background:var(--lemon);color:#4A1F2F;transform:translateY(-2px) rotate(-2deg)}
-
-/* HERO */
-.hero{position:relative;padding:40px 0 70px;min-height:78vh;display:flex;flex-direction:column;justify-content:center}
-.orb{position:absolute;border-radius:50%;filter:blur(8px);opacity:.9;z-index:0;pointer-events:none}
-.o1{width:220px;height:220px;background:var(--pink);right:-30px;top:10px;animation:float 9s ease-in-out infinite}
-.o2{width:130px;height:130px;background:var(--lemon);right:150px;bottom:30px;animation:float 7s ease-in-out -2s infinite}
-.o3{width:90px;height:90px;background:var(--mint);right:20px;bottom:110px;animation:float 8s ease-in-out -4s infinite}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-18px,-30px) scale(1.08)}}
-.hero>*:not(.orb){position:relative;z-index:1}
-.hi{display:inline-block;width:max-content;background:var(--ink);color:var(--bg);padding:7px 16px;border-radius:999px;font-weight:500;font-size:15px;margin-bottom:20px;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
-.hero h1{font:800 clamp(52px,13vw,116px)/.95 var(--head);color:var(--ink);margin:0 0 20px;letter-spacing:-.03em}
-.hero h1 span{display:inline-block;animation:drop .8s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes drop{from{transform:translateY(-60px) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
-.role{font:600 clamp(22px,4.5vw,34px)/1.3 var(--head);color:var(--ink);margin:0 0 18px;min-height:1.4em}
-.role b{background:linear-gradient(100deg,var(--violet),#E0785A);-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .35s}
-.role b.out{opacity:0}
-.lead{max-width:32em;font-size:19px;margin:0 0 28px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 24px;border-radius:14px;font-weight:500;text-decoration:none;background:var(--pink);color:#4A1F2F;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
-.btn.alt{background:var(--lemon);color:#4A1F2F}
-
-/* MARQUEE */
-.marq{margin:10px -9999px 0;padding:14px 9999px;background:var(--ink);overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg)}
-.track{display:inline-flex;gap:38px;animation:slide 24s linear infinite;color:var(--bg);font:600 22px var(--head)}
-.track i{font-style:normal;color:var(--lemon)}
-@keyframes slide{to{transform:translateX(-50%)}}
-
-/* SECTIONS */
-section{padding:64px 0 8px}
-h2{font:800 clamp(32px,6vw,46px)/1.1 var(--head);color:var(--ink);margin:0 0 26px;display:inline-block;background:linear-gradient(transparent 62%,var(--lemon) 62%);padding:0 6px}
-h3{font:700 22px/1.3 var(--head);color:var(--ink);margin:0 0 6px}
-.about{display:grid;gap:24px}
-.facts{background:var(--panel);border:2px solid var(--ink);border-radius:20px;padding:20px 24px;box-shadow:8px 8px 0 var(--mint)}
-.facts div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px dashed var(--line)}
-.facts div:last-child{border:0}
-.facts span:first-child{color:var(--muted)}
-.grid{display:grid;gap:22px}
-.card{background:var(--panel);border:2px solid var(--ink);border-radius:20px;padding:26px;box-shadow:8px 8px 0 var(--pink);transition:transform .25s cubic-bezier(.2,1.4,.4,1),box-shadow .25s}
-.card:nth-child(2){box-shadow:8px 8px 0 var(--violet)}
-.card:hover{transform:translate(-4px,-6px) rotate(-.6deg);box-shadow:14px 14px 0 var(--lemon)}
-.meta{color:var(--muted);font-size:15px;margin:0 0 12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
-.chips li{background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);padding:4px 13px;border-radius:999px;font-size:14.5px;transition:background .2s,transform .2s}
-.chips li:hover{background:var(--mint);transform:scale(1.1) rotate(-3deg)}
-.skills{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.timeline{list-style:none;margin:0;padding:0}
-.timeline li{padding:0 0 20px 24px;border-left:3px solid var(--ink);position:relative}
-.timeline li::before{content:"";position:absolute;left:-10px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--pink);border:3px solid var(--bg);animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(244,154,180,.35)}}
-.timeline b{color:var(--ink)}
-.contact{background:#5B2A3C;color:#FFE9E4;border-radius:28px;padding:36px 28px;margin-top:20px;text-align:left}
-.contact h2{background:none;color:#FFCBA4;padding:0;margin-bottom:10px}
-.contact a{color:#FFCBA4;font-weight:500}
-.contact p{color:#FFE9E4}
-footer{padding:30px 0 50px;color:var(--muted);font-size:15px}
-
-/* REVEAL (only when JS is on) */
-.js .rv{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.2,1.2,.4,1)}
-.js .rv.in{opacity:1;transform:none}
-@media (min-width:720px){.about{grid-template-columns:1.5fr 1fr}.grid{grid-template-columns:1fr 1fr}.grid .card:first-child{grid-column:span 2}}
-@media (max-width:600px){.o1{width:150px;height:150px}.o2{display:none}}
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .rv{opacity:1;transform:none}html{scroll-behavior:auto}
-}
-/* Keep navigation visible while scrolling */
-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 100;
-  justify-content: center;
-  padding: 12px 16px;
-  padding-top: calc(12px + env(safe-area-inset-top, 0px));
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-}
-
-/* Leave space for the navigation */
-body {
-  padding-top: calc(88px + env(safe-area-inset-top, 0px));
-}
-
-/* Keep section titles visible after clicking links */
-html {
-  scroll-padding-top: calc(88px + env(safe-area-inset-top, 0px));
-}
-
-@media (max-width: 600px) {
-  nav a {
-    font-size: 15px;
-    padding: 6px 10px;
-  }
-
-  body {
-    padding-top: calc(128px + env(safe-area-inset-top, 0px));
-  }
-
-  html {
-    scroll-padding-top: calc(128px + env(safe-area-inset-top, 0px));
-  }
-}
-</style>
+<title>Layan Alhendi — Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&amp;family=DM+Sans:wght@400;500&amp;family=Aref+Ruqaa:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="./portfolio-assets/portfolio.css">
 </head>
-<body>
+<body id="top" data-layout="gallery"><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="arrow090" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".32 .5 .18 0 0 .32 .5 .18 0 0 .32 .5 .18 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.2353 0.5255 0.6431 0.7412 0.8392 0.9608 0.9804 1.0000"/><feFuncG type="table" tableValues="0.0392 0.0863 0.1216 0.1490 0.4039 0.7176 0.8706 1.0000"/><feFuncB type="table" tableValues="0.0980 0.2157 0.3020 0.3725 0.5765 0.8275 0.9216 1.0000"/></feComponentTransfer></filter><filter id="logo090" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".32 .5 .18 0 0 .32 .5 .18 0 0 .32 .5 .18 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.5255 0.5255 0.5255 0.8980 0.8980 0.8980"/><feFuncG type="table" tableValues="0.0863 0.0863 0.0863 0.8745 0.8745 0.8745"/><feFuncB type="table" tableValues="0.2157 0.2157 0.2157 0.9804 0.9804 0.9804"/></feComponentTransfer></filter><filter id="arrow091" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".32 .5 .18 0 0 .32 .5 .18 0 0 .32 .5 .18 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.5255 0.7412 0.8078 0.8784 0.9608 0.9294 0.9882 1.0000"/><feFuncG type="table" tableValues="0.0863 0.1490 0.3216 0.5020 0.7176 0.7961 0.9294 1.0000"/><feFuncB type="table" tableValues="0.2157 0.3725 0.5098 0.6549 0.8275 0.9020 0.9569 1.0000"/></feComponentTransfer></filter><filter id="logo091" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".32 .5 .18 0 0 .32 .5 .18 0 0 .32 .5 .18 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.9608 0.9608 0.9608 0.5255 0.5255 0.5255"/><feFuncG type="table" tableValues="0.7176 0.7176 0.7176 0.0863 0.0863 0.0863"/><feFuncB type="table" tableValues="0.8275 0.8275 0.8275 0.2157 0.2157 0.2157"/></feComponentTransfer></filter></defs></svg>
 <div id="bar"></div>
 <div class="wrap">
-  <nav aria-label="Sections">
-    <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
-  </nav>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="#home" class="nav-brand" aria-label="Layan Alhendi home"><img class="nav-logo" src="./portfolio-assets/aec5b6d377e281ab.webp" alt="LA monogram with an integrated mouse pointer" width="42" height="42"><span>Layan.</span></a><div class="site-links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  <button type="button" id="theme" aria-pressed="false" aria-label="Switch to dark theme">Dark</button></nav><div class="nav-space" aria-hidden="true"></div>
 
-  <header class="hero">
-    <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
-    <span class="hi">👋 Hi, I’m</span>
-    <h1 id="name" aria-label="Layan">Layan</h1>
-    <p class="role">I’m a <b id="word">student</b></p>
-    <p class="lead">An Information Technology student exploring programming, artificial intelligence, and game development.</p>
+  <header class="hero" id="home">
+    <div class="hero-copy"><h1 id="name" aria-label="Layan Alhendi"><span>Layan</span><span>Alhendi</span></h1>
+    <p class="lead">I design interfaces and build applications.</p>
     <div class="btns">
-      <a class="btn" href="#projects">See my projects</a>
-      <a class="btn alt" href="#contact">Let’s connect</a>
+      <a class="btn" href="#projects">Explore my work</a>
+      <a class="btn alt" href="#contact">Say hello</a>
     </div>
-  </header>
+    <a class="achievement" href="#mawrooth"><strong>Fikra Award · Arabathon</strong><span>Awarded to our team for Mawrooth</span></a></div><figure class="glass-art" aria-hidden="true"><picture style="display:contents"><source media="(prefers-reduced-motion:no-preference)" type="image/webp" srcset="./portfolio-assets/d32faee28fb40db1.webp"><img src="./portfolio-assets/7460e3c82c19ae5c.webp" alt="" width="1536" height="1024" decoding="async" fetchpriority="high" draggable="false"></picture></figure></header>
 </div>
 
-<div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
+<div class="marq" role="group" aria-label="Languages and tools"><div class="track"><div class="tech-run"><span class="tech-mark"><img alt="Java" width="28" height="28" src="./portfolio-assets/7582e518a9c02425.svg"></span><span class="tech-mark"><img alt="Python" width="28" height="28" src="./portfolio-assets/71493b4a732f0532.svg"></span><span class="tech-mark"><img alt="HTML" width="28" height="28" src="./portfolio-assets/34826e5b3315daad.svg"></span><span class="tech-mark"><img alt="CSS" width="28" height="28" src="./portfolio-assets/36b7d94b657d571d.svg"></span><span class="tech-mark"><img alt="JavaScript" width="28" height="28" src="./portfolio-assets/0656ff65fc8eeacd.svg"></span><span class="tech-mark"><img alt="Unity" width="28" height="28" src="./portfolio-assets/92f5736155fc1d6a.svg"></span><span class="tech-mark"><img alt="VS Code" width="28" height="28" src="./portfolio-assets/503d580c442a7071.svg"></span><span class="tech-mark"><img alt="NetBeans" width="28" height="28" src="./portfolio-assets/9f6f5a4a3a977866.svg"></span><span class="tech-mark"><img class="github-icon" alt="GitHub" width="43" height="43" src="./portfolio-assets/45262793de629220.svg"></span><span class="tech-mark"><img alt="Hugging Face" width="43" height="43" src="./portfolio-assets/3613c73f07ccae19.svg"></span></div><div class="tech-run" aria-hidden="true"><span class="tech-mark"><img alt="Java" width="28" height="28" src="./portfolio-assets/7582e518a9c02425.svg"></span><span class="tech-mark"><img alt="Python" width="28" height="28" src="./portfolio-assets/71493b4a732f0532.svg"></span><span class="tech-mark"><img alt="HTML" width="28" height="28" src="./portfolio-assets/34826e5b3315daad.svg"></span><span class="tech-mark"><img alt="CSS" width="28" height="28" src="./portfolio-assets/36b7d94b657d571d.svg"></span><span class="tech-mark"><img alt="JavaScript" width="28" height="28" src="./portfolio-assets/0656ff65fc8eeacd.svg"></span><span class="tech-mark"><img alt="Unity" width="28" height="28" src="./portfolio-assets/92f5736155fc1d6a.svg"></span><span class="tech-mark"><img alt="VS Code" width="28" height="28" src="./portfolio-assets/503d580c442a7071.svg"></span><span class="tech-mark"><img alt="NetBeans" width="28" height="28" src="./portfolio-assets/9f6f5a4a3a977866.svg"></span><span class="tech-mark"><img class="github-icon" alt="GitHub" width="43" height="43" src="./portfolio-assets/45262793de629220.svg"></span><span class="tech-mark"><img alt="Hugging Face" width="43" height="43" src="./portfolio-assets/3613c73f07ccae19.svg"></span></div><div class="tech-run" aria-hidden="true"><span class="tech-mark"><img alt="Java" width="28" height="28" src="./portfolio-assets/7582e518a9c02425.svg"></span><span class="tech-mark"><img alt="Python" width="28" height="28" src="./portfolio-assets/71493b4a732f0532.svg"></span><span class="tech-mark"><img alt="HTML" width="28" height="28" src="./portfolio-assets/34826e5b3315daad.svg"></span><span class="tech-mark"><img alt="CSS" width="28" height="28" src="./portfolio-assets/36b7d94b657d571d.svg"></span><span class="tech-mark"><img alt="JavaScript" width="28" height="28" src="./portfolio-assets/0656ff65fc8eeacd.svg"></span><span class="tech-mark"><img alt="Unity" width="28" height="28" src="./portfolio-assets/92f5736155fc1d6a.svg"></span><span class="tech-mark"><img alt="VS Code" width="28" height="28" src="./portfolio-assets/503d580c442a7071.svg"></span><span class="tech-mark"><img alt="NetBeans" width="28" height="28" src="./portfolio-assets/9f6f5a4a3a977866.svg"></span><span class="tech-mark"><img class="github-icon" alt="GitHub" width="43" height="43" src="./portfolio-assets/45262793de629220.svg"></span><span class="tech-mark"><img alt="Hugging Face" width="43" height="43" src="./portfolio-assets/3613c73f07ccae19.svg"></span></div><div class="tech-run" aria-hidden="true"><span class="tech-mark"><img alt="Java" width="28" height="28" src="./portfolio-assets/7582e518a9c02425.svg"></span><span class="tech-mark"><img alt="Python" width="28" height="28" src="./portfolio-assets/71493b4a732f0532.svg"></span><span class="tech-mark"><img alt="HTML" width="28" height="28" src="./portfolio-assets/34826e5b3315daad.svg"></span><span class="tech-mark"><img alt="CSS" width="28" height="28" src="./portfolio-assets/36b7d94b657d571d.svg"></span><span class="tech-mark"><img alt="JavaScript" width="28" height="28" src="./portfolio-assets/0656ff65fc8eeacd.svg"></span><span class="tech-mark"><img alt="Unity" width="28" height="28" src="./portfolio-assets/92f5736155fc1d6a.svg"></span><span class="tech-mark"><img alt="VS Code" width="28" height="28" src="./portfolio-assets/503d580c442a7071.svg"></span><span class="tech-mark"><img alt="NetBeans" width="28" height="28" src="./portfolio-assets/9f6f5a4a3a977866.svg"></span><span class="tech-mark"><img class="github-icon" alt="GitHub" width="43" height="43" src="./portfolio-assets/45262793de629220.svg"></span><span class="tech-mark"><img alt="Hugging Face" width="43" height="43" src="./portfolio-assets/3613c73f07ccae19.svg"></span></div></div></div>
 
 <div class="wrap">
-  <section id="about" class="rv">
-    <h2>About me</h2>
-    <div class="about">
-      <div>
-        <p>I’m Layan, an Information Technology student at Princess Nourah bint Abdulrahman University. I’m developing my programming skills through projects and exploring how technology can bring creative ideas to life.</p>
-        <p>Outside of my studies, I enjoy gaming and discovering how games and applications are built.</p>
-      </div>
-      <div class="facts">
-        <div><span>University</span><span>Princess Nourah University</span></div>
-        <div><span>Major</span><span>Information Technology</span></div>
-        <div><span>Expected graduation</span><span>2029</span></div>
-        <div><span>Languages</span><span>Arabic, English</span></div>
-      </div>
-    </div>
-  </section>
+  <section id="about" class="rv"><h2>About me</h2>
+<div class="about-intro"><div>
+<p class="about-title">I build applications with a focus on usability and thoughtful design.</p>
+<p class="about-copy">I work with Java and Python and use HTML, CSS, and JavaScript for web development. I also develop games in Unity.</p>
+</div><aside class="about-note profile-card"><div class="profile-degree"><span>EDUCATION</span><h3>Information Technology</h3></div><div class="profile-interests"><h4>Interests</h4><ul><li>Software development</li><li>User interface design</li><li>Game development</li><li>Applied AI</li></ul></div></aside></div></section>
+<section id="projects" class="folder-work" data-card="2"><div class="top" aria-label="Selected work"><span>SELECTED WORK</span></div><div class="work-inner"><div class="stage"><div class="folder"><div class="back"></div><div class="front"></div><div class="tab"></div><div class="label"><h1>Ideas, <em>unpacked.</em></h1><p>A few projects I’ve helped bring to life.</p></div></div></div><div class="grid"><article class="project" style="--angle:-3deg" id="mawrooth"><button class="project-cover cover mawrooth maw-open maw-cover" type="button" aria-haspopup="dialog" aria-controls="detail" aria-label="Read the Mawrooth project story"><img src="./portfolio-assets/mawrooth-logo.webp" alt="Mawrooth logo"><span>AI · Saudi Heritage</span></button><h3>Mawrooth | مَوروث</h3><p class="meta">Team project · Arabathon</p><p>A team project exploring how AI can make Saudi Nabati poetry more accessible through explanations and visual interpretations. Presented at Arabathon 2026, where our team received an award recognizing its creativity and innovation.</p><ul class="chips"><li>AI</li><li>Saudi Heritage</li><li>Teamwork</li></ul><button class="maw-open story-open" type="button" aria-haspopup="dialog" aria-controls="detail">Explore project ↗</button></article><article class="project" style="--angle:2deg" id="mirsad"><button class="md-open md-cover" type="button" aria-haspopup="dialog" aria-controls="mirsad-detail"><img src="./portfolio-assets/cffd6d390fda20cd.webp" alt="Mirsad eye and Arabic wordmark"><b class="mirsad-word" lang="ar" dir="rtl">مِرصاد</b><span>IT SUPPORT · WEB APPLICATION</span></button><h3>Mirsad | مِرصاد</h3><p class="meta">Arabic IT support platform</p><p>An Arabic IT support platform that helps employees report issues and track progress, while technicians and administrators manage the support workflow.</p><ul class="chips"><li>Web Development</li><li>Supabase</li><li>Arabic RTL</li></ul><button class="md-open" aria-haspopup="dialog" aria-controls="mirsad-detail" type="button">Explore project &amp; demo ↗</button></article><article class="project" style="--angle:-2deg" id="food"><div class="project-cover cover food" aria-label="Online Food Order System project title"><span class="cover-category">Java · OOP</span><strong>PIXEL BITE</strong><span class="coverline">LEVEL UP YOUR MEAL.</span></div><h3>PIXEL BITE</h3><p class="meta">JavaFX · Food Ordering System</p><p>An application for browsing food items, viewing calorie information, and placing orders.</p><ul class="chips"><li>Java</li><li>OOP</li></ul><button class="pb-open" type="button" aria-haspopup="dialog" aria-controls="food-detail">Explore project ↗</button></article></div></div></section>
 
-  <section id="projects">
-    <h2 class="rv">Projects</h2>
-    <div class="grid">
-      <article class="card rv">
-        <article class="card rv">
+  
 
-  <h3>Mawrooth | مَوروث</h3>
-  <p class="meta">Team project · Arabthon · 2026</p>
-
-  <p>An AI-powered project that brings Nabati poetry to life through explanations and visual storytelling.</p>
-
-  <p>My contribution: helping develop the project idea, build the project, and present it.</p>
-
-  <ul class="chips">
-    <p><strong>Award:</strong> Recognized at Arabthon for the project’s creative, innovative, and practical idea.</p>
-    <li>Python</li>
-    <li>ALLaM-7B</li>
-    <li>QLoRA</li>
-    <li>Gradio</li>
-    <li>Hugging Face</li>
-    <li>FLUX.1-schnell</li>
-    </ul>
-  </article>
-      <article class="card rv">
-  <h3>Online Food Ordering System</h3>
-  <p class="meta">University team project · In progress · 2026</p>
-
-  <p>A Java-based food ordering system being developed to let customers browse food and drinks, view calorie information, and place orders.</p>
-  <p>My contribution: creating the UML class diagram and contributing to the code and user interface development.</p>      
-  <ul class="chips">
-  <li>Java</li>
-  <li>JavaFX</li>
-  <li>UML</li>
-</ul>
-</article>
-      <article class="card rv">
-  <h3>Personal Portfolio</h3>
-  <p class="meta">Personal project · 2026</p>
-
-  <p>A personal website showcasing my projects, skills, and learning journey.</p>
-
-  <p>My contribution: customizing an HTML template, updating the content, and adapting the design while learning web development.</p>
-
-  <ul class="chips">
-    <li>HTML</li>
-    <li>CSS</li>
-    <li>JavaScript</li>
-  </ul>
-</article>
-  <article class="card rv">
-  <h3>Salon Booking Prototype</h3>
-  <p class="meta">Personal project · Prototype · 2026</p>
-
-  <p>An Arabic interface prototype for browsing salon services, booking appointments, and managing reservations.</p>
-
-  <ul class="chips">
-    <li>HTML</li>
-    <li>CSS</li>
-    <li>JavaScript</li>
-  </ul>
-
-  <p>
-    <a
-      class="btn"
-      href="https://lyonah.github.io/salon-booking/"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      View project ↗
-    </a>
-  </p>
-</article>
-    </div>
-  </section>
-
-  <section id="skills" class="rv">
-  <h2>Skills</h2>
-
-  <div class="skills">
-
-    <div>
-      <h3>Technical</h3>
-      <ul class="chips">
-        <li>Java</li>
-        <li>C++ Basics</li>
-        <li>Object Oriented Programming</li>
-        <li>UML</li>
-        <li>HTML Basics</li>
-        <li>CSS Basics</li>
-        <li>Python Basics</li>
-      </ul>
-    </div>
-
-    <div>
-      <h3>Tools</h3>
-      <ul class="chips">
-        <li>NetBeans</li>
-        <li>VS Code</li>
-        <li>GitHub</li>
-        <li>Hugging Face</li>
-      </ul>
-    </div>
-
-    <div>
-      <h3>Personal</h3>
-      <ul class="chips">
-        <li>Teamwork</li>
-        <li>Problem Solving</li>
-        <li>Presentation</li>
-        <li>Communication</li>
-      </ul>
-    </div>
-
-  </div>
-</section>
-
- <section id="education" class="rv">
-  <h2>Education and activities</h2>
-
-  <ul class="timeline">
-    <li>
-      <b>Princess Nourah bint Abdulrahman University</b><br>
-      Bachelor’s degree in Information Technology<br>
-      Expected graduation: 2029
-    </li>
-
-    <li>
-      <b>Arabthon — Saudi Identity Track</b><br>
-      Contributed to developing and presenting Mawrooth,
-      an AI-powered project exploring Nabati poetry.<br>
-      2026
-    </li>
-  </ul>
-</section>
+  <section id="skills"><h2>Skills</h2><div class="skills skill-cards"><article class="skill-card"><div class="skill-watermark"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M42 14H34Q25 14 25 27V38Q25 50 13 50Q25 50 25 62V73Q25 86 34 86H42M78 14H86Q95 14 95 27V38Q95 50 107 50Q95 50 95 62V73Q95 86 86 86H78"/><g class="ink-dots"><circle cx="44" cy="68" r="4"/><circle cx="60" cy="68" r="4"/><circle cx="76" cy="68" r="4"/></g></svg></div><h3>Development</h3><ul class="chips"><li>Java</li><li>Python</li><li>OOP</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></article><article class="skill-card"><div class="skill-watermark"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M67 21L75 13L84 15L87 25L94 29L104 27L110 35L106 44L108 52L115 58L112 68L102 70L97 76L97 86L88 90L80 84L72 84L64 91L54 87L54 75L65 70A21 21 0 1 0 65 33L54 29L55 19Z"/><path d="M11 22H34L46 34M13 42H47M20 58H47M11 79H34L46 67"/><g class="ink-dots"><circle cx="11" cy="22" r="4"/><circle cx="13" cy="42" r="4"/><circle cx="20" cy="58" r="4"/><circle cx="11" cy="79" r="4"/></g></svg></div><h3>Tools</h3><ul class="chips"><li>Unity</li><li>VS Code</li><li>NetBeans</li><li>GitHub</li><li>Hugging Face</li></ul></article><article class="skill-card"><div class="skill-watermark"><svg viewBox="0 0 120 110" aria-hidden="true"><path d="M45 84C45 72 30 67 30 49A30 30 0 0 1 90 49C90 67 75 72 75 84ZM47 93H73M53 101H67M54 84L49 57Q60 68 71 57L66 84M60 5V12M25 17L19 11M95 17L101 11M19 42H10M101 42H110"/></svg></div><h3>Soft Skills</h3><ul class="chips"><li>Teamwork</li><li>Problem-solving</li><li>Communication</li><li>Presentation</li><li>Adaptability</li><li>Flexibility</li><li>Creativity</li></ul></article></div></section>
 
   <section id="contact" class="rv">
-    <div class="contact">
-      <h2>Let’s talk</h2>
-      <p>Interested in collaborating on projects
-      and exploring learning opportunities.</p>
-      <p><a href="mailto:Layonah53@gmail.com">Layonah53@gmail.com</a><br>
-      <a href="https://www.linkedin.com/in/layan-alhendi/?isSelfProfile=true">LinkedIn</a> · <a href="https://github.com/lyonah">GitHub</a></p>
-    </div>
-  </section>
-  <footer>© 2026 Layan</footer>
+    <div class="contact"><h2>Let’s connect</h2><p>I’m open to part-time roles and summer opportunities.</p><div class="contact-buttons"><a href="https://www.linkedin.com/in/layan-alhendi" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></div></div></section>
+  <footer>© 2026 Layan Alhendi<a href="#top">Back to top ↑</a></footer>
 </div>
 
 <script>
 (function(){
-  var d=document.documentElement; d.classList.add('js');
-  // letters drop in one by one
-  var n=document.getElementById('name'), t=n.textContent; n.textContent='';
-  t.split('').forEach(function(c,i){var s=document.createElement('span');s.textContent=c===' '?'\u00A0':c;s.style.animationDelay=(0.25+i*0.05)+'s';s.setAttribute('aria-hidden','true');n.appendChild(s);});
-  // rotating words
-  var words=['student','tech enthusiast','problem solver','team player'],w=document.getElementById('word'),k=0;
-  setInterval(function(){w.classList.add('out');setTimeout(function(){k=(k+1)%words.length;w.textContent=words[k];w.classList.remove('out');},350);},2400);
-  // marquee
-  var items=['SOFTWARE DEVELOPMENT','ARTIFICIAL INTELLIGENCE','GAME DEVELOPMENT'],h='';
-  for(var r=0;r<2;r++){items.concat(items).forEach(function(x){h+='<span>'+x+'</span><i>✦</i>';});}
-  var tr=document.getElementById('track');tr.innerHTML=h;
-  function speed(){tr.style.animationDuration=Math.round(tr.scrollWidth/2/60)+'s';}
-  speed();addEventListener('load',speed);
+  var d=document.documentElement;
   // scroll reveal
   var els=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window){
@@ -347,6 +56,252 @@ html {
   var bar=document.getElementById('bar');
   addEventListener('scroll',function(){var h=d.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%';},{passive:true});
 })();
+
+(function(){
+  var root=document.documentElement;
+  var button=document.getElementById('theme');
+  var theme='light';
+  try { theme=localStorage.getItem('layan-theme-v2') || 'light'; } catch (error) {}
+  function applyTheme(value){
+    theme=value === 'dark' ? 'dark' : 'light';
+    root.setAttribute('data-theme',theme);
+    button.textContent=theme === 'dark' ? 'Light' : 'Dark';
+    button.setAttribute('aria-pressed',String(theme === 'dark'));
+    button.setAttribute('aria-label',theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  applyTheme(theme);
+  button.addEventListener('click',function(){
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    try { localStorage.setItem('layan-theme-v2',theme); } catch (error) {}
+  });
+})();
+
 </script>
-</body>
-</html>
+<script>
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('pointermove',function(e){
+      if(e.pointerType!=='mouse')return;
+      var r=c.getBoundingClientRect();
+      c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*7+'deg');
+      c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*5+'deg');
+    });
+    c.addEventListener('pointerleave',function(){c.style.removeProperty('--rx');c.style.removeProperty('--ry');});
+  });
+})();
+</script>
+<script data-feature="glass-hero">
+(function () {
+  const hero = document.querySelector('.hero');
+  const art = hero.querySelector('.glass-art');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  function reset() {
+    art.style.setProperty('--glass-x', '0deg');
+    art.style.setProperty('--glass-y', '0deg');
+    art.style.setProperty('--glass-rise', '0px');
+  }
+  hero.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+    const bounds = hero.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+    const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+    art.style.setProperty('--glass-x', ((0.5 - y) * 5) + 'deg');
+    art.style.setProperty('--glass-y', ((x - 0.5) * 8) + 'deg');
+    art.style.setProperty('--glass-rise', ((0.5 - y) * 7) + 'px');
+  }, { passive: true });
+  hero.addEventListener('pointerleave', reset);
+  addEventListener('blur', reset);
+  reducedMotion.addEventListener('change', reset);
+})();
+</script><script>(()=>{const area=document.getElementById('projects');
+
+const folder=area.querySelector('.folder'),cards=[...area.querySelectorAll('.project')],reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let anims=[]
+function play(){
+ anims.forEach(a=>a.cancel());anims=[]
+ if(reduced.matches)return
+ const box=folder.getBoundingClientRect()
+ const phone=innerWidth<=760
+ anims.push(folder.animate([{transform:'rotate(174deg)'},{transform:'rotate(184deg)',offset:.3},{transform:'rotate(173deg)',offset:.55},{transform:'rotate(178deg)',offset:.8},{transform:'rotate(176deg)'}],{duration:1500,easing:'ease-in-out'}))
+ cards.forEach((card,i)=>{
+ const r=card.getBoundingClientRect(),dx=box.x+box.width/2-(r.x+r.width/2),dy=box.bottom-55-r.y,angle=phone?'0deg':getComputedStyle(card).getPropertyValue('--angle')
+ const origin='translate('+dx+'px,'+dy+'px) scale(.47) rotate('+[-14,8,-5][i]+'deg)'
+ anims.push(card.animate([
+ {transform:origin,opacity:0,offset:0},
+ {transform:origin,opacity:1,offset:.12},
+ {transform:'translate('+dx*.86+'px,'+(dy+95)+'px) scale(.61) rotate('+[12,-16,10][i]+'deg)',opacity:1,offset:.32},
+ {transform:'translate(0,18px) scale(1) rotate('+angle+')',opacity:1,offset:.76},
+ {transform:'translate(0,-8px) scale(1) rotate('+angle+')',opacity:1,offset:.89},
+ {transform:'translate(0,0) scale(1) rotate('+angle+')',opacity:1}
+ ],{duration:1350+ (phone?i*140:0),delay:250+i*240,easing:'cubic-bezier(.25,.6,.35,1)',fill:'backwards'}))
+ })
+}
+cards.forEach((c,i)=>c.dataset.number='0'+(i+1))
+let replayPending=false, replayTimer
+const links=document.querySelectorAll('a[href="#projects"]')
+function restartAfterScroll(){
+ clearTimeout(replayTimer)
+ replayTimer=setTimeout(()=>{
+  replayPending=false
+  play()
+ },180)
+}
+links.forEach(link=>link.addEventListener('click',event=>{
+ event.preventDefault()
+ replayPending=true
+ anims.forEach(a=>a.cancel())
+ area.querySelectorAll('details').forEach(d=>d.open=false)
+ area.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'})
+ restartAfterScroll()
+}))
+window.addEventListener('scroll',()=>{
+ if(replayPending)restartAfterScroll()
+},{passive:true})
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+ if(entries.some(e=>e.isIntersecting)){observer.disconnect();if(!replayPending)play()}
+ },{threshold:.16});observer.observe(folder)
+}else play()
+reduced.addEventListener('change',()=>{if(reduced.matches)anims.forEach(a=>a.cancel())})
+
+})();</script><dialog class="maw-detail" id="detail" aria-labelledby="title"><div class="paper"><div class="band"></div><div class="toolbar"><span>MAWROOTH / PROJECT STORY</span><button class="close" id="close">Close ×</button></div><div class="story"><header class="hero"><div><span class="kicker">ARABATHON 2026 · SAUDI IDENTITY</span><h1 id="title">Mawrooth <span lang="ar" dir="rtl">مَوروث</span></h1><p>Exploring Saudi Nabati poetry through AI-powered explanations and visual storytelling.</p></div><div class="logo"><img src="./portfolio-assets/mawrooth-logo.webp" alt="Mawrooth logo showing a treasure chest, parchment and feather"></div></header><div class="rule">SAUDI WORDS, NEW PERSPECTIVES</div><figure><button id="zoom" class="close" aria-pressed="false" style="margin-bottom:12px">Enlarge interface ↗</button><div class="image-scroll"><div class="interface"><img src="./portfolio-assets/72b8f57d54dec4ef.webp" alt="Mawrooth application showing a Nabati verse, its explanation, vocabulary, cultural context and visual description"></div></div><figcaption>The original Mawrooth application interface.</figcaption></figure><div class="sections"><section><span>01</span><div><h2>Context</h2><p>Mawrooth is a team project presented at Arabathon 2026 under the Saudi Identity track. It explores how AI can help people understand traditional Saudi Nabati poetry.</p></div></section><section><span>02</span><div><h2>The Problem</h2><p>Heritage vocabulary and poetic imagery can make Nabati poetry difficult to understand for audiences unfamiliar with its language and context.</p></div></section><section><span>03</span><div><h2>The Goal</h2><p>Make Nabati poetry more accessible through clear explanations and visual representations of poetic meanings.</p></div></section><section><span>04</span><div><h2>The Approach</h2><p>We combined explanations with visual interpretations to give users different ways to explore the meaning of a verse. This approach aims to make the experience engaging while keeping Saudi literary heritage at its core.</p></div></section><section><span>05</span><div><h2>My Contribution</h2><p>I participated as part of the project team, contributing to the development and presentation of the idea.</p></div></section><section><span>06</span><div><h2>The Outcome</h2><p>Our team received an award recognizing the project’s creativity and innovation.</p></div></section></div><section class="project-tools"><h2>Technologies &amp; Resources</h2><p>Used across the team’s project.</p><ul><li>ALLaM-7B</li><li>QLoRA</li><li>Custom Nabati Poetry Dataset</li><li>Heritage Vocabulary Dictionary</li></ul></section><div class="ending"><span>Mawrooth · Team project</span><span>Heritage / Poetry / Artificial Intelligence</span></div></div><div class="band"></div></div></dialog><script>
+(()=>{const dialog=document.getElementById('detail'),close=document.getElementById('close'),zoom=document.getElementById('zoom');let trigger,scrollStyle;
+document.querySelectorAll('.maw-open').forEach(button=>button.onclick=()=>{
+trigger=button;scrollStyle=document.body.style.overflow;dialog.showModal();document.body.style.overflow='hidden';dialog.scrollTop=0
+});
+close.onclick=()=>dialog.close();
+dialog.addEventListener('close',()=>{document.body.style.overflow=scrollStyle||'';trigger?.focus()});
+zoom.onclick=()=>{
+const expanded=dialog.querySelector('.image-scroll').classList.toggle('large');zoom.setAttribute('aria-pressed',String(expanded));zoom.textContent=expanded?'Fit interface ↙':'Enlarge interface ↗'
+};
+dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});
+})();
+</script><dialog class="md" id="mirsad-detail" aria-labelledby="mirsad-title"><div class="md-bar"><span>MIRSAD / PROJECT STORY</span><button class="md-close">Close ×</button></div><div class="md-brand-banner"><img class="md-logo" src="./portfolio-assets/cffd6d390fda20cd.webp" alt="Original Mirsad eye and Arabic wordmark"></div><div class="md-body">
+<span class="md-label">WEB APPLICATION · ARABIC RTL · IT SUPPORT</span>
+<h1 id="mirsad-title">Mirsad <span lang="ar" dir="rtl">مِرصاد</span></h1>
+<p class="md-lead">A clearer way to submit, track, and manage IT support requests.</p>
+<h2>Explore the workflow</h2>
+<p>Try the demo mode from the published Mirsad application. Explore its dashboard, create sample tickets, and switch between employee, technician, and manager roles.</p>
+<div class="md-demo"><div class="md-browser">Mirsad · Original published demo mode</div><iframe title="Mirsad original published demo mode" sandbox="allow-scripts allow-forms" loading="lazy" src="./portfolio-assets/mirsad-demo.html"></iframe></div>
+<p class="md-note">This is the published application’s demo interface and demo logic, packaged here to run with fictional data. Live authentication and AI services are available through the application link.</p>
+<a class="md-live" href="https://mirsad.mirsad-app.workers.dev" target="_blank" rel="noopener noreferrer">Open the live application ↗</a>
+<div class="md-sections">
+<section><h2>Context</h2><p>Mirsad is an Arabic IT support platform that brings ticket submission and follow-up into one workflow for employees, technicians, and administrators.</p></section>
+<section><h2>The Problem</h2><p>After reporting an IT issue, employees need a clear way to follow its progress. Support teams also need to organize incoming requests and communicate updates.</p></section>
+<section><h2>The Goal</h2><p>Make it easier to report an issue, see its current status, and manage the steps toward resolution.</p></section>
+<section><h2>The Approach</h2><p>Dedicated roles separate employee requests, technician updates, and administrative oversight. Ticket statuses and notifications help keep the workflow visible.</p></section>
+<section><h2>The Result</h2><p>A web application supporting ticket submission, tracking, updates, and reopening unresolved issues.</p></section>
+
+</div><section class="md-tools"><h2>Tools &amp; Technologies</h2><ul><li>TypeScript</li><li>JavaScript</li><li>React</li><li>Next.js / Vinext</li><li>HTML &amp; CSS</li><li>Supabase / PostgreSQL</li><li>Groq API</li><li>Cloudflare Workers</li></ul></section></div></dialog><script>
+(()=>{const modal=document.getElementById('mirsad-detail');let trigger,previous;
+document.querySelectorAll('.md-open').forEach(b=>b.onclick=()=>{
+trigger=b;previous=document.body.style.overflow;modal.showModal();modal.scrollTop=0;document.body.style.overflow='hidden'
+});
+modal.querySelector('.md-close').onclick=()=>modal.close();
+modal.addEventListener('close',()=>{document.body.style.overflow=previous||'';trigger?.focus()});
+modal.addEventListener('click',e=>{if(e.target===modal){const b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()}});
+})();
+</script><dialog class="pb" id="food-detail" aria-labelledby="pb-title"><div class="pb-bar"><span>PIXEL BITE / PROJECT STORY</span><button class="pb-close">Close ×</button></div>
+<header class="pb-banner"><span class="pb-mini">JAVA · JAVAFX · OOP</span><h1 id="pb-title">PIXEL BITE<span>LEVEL UP YOUR MEAL.</span></h1><p>A food-ordering application with a playful, game-inspired interface.</p><div class="pb-pixels" aria-hidden="true">▪ ▪ ▪</div></header>
+<div class="pb-body"><h2>Try PIXEL BITE</h2><p>Choose a meal, build a basket, register a sample customer, and manage an order.</p><div class="pb-interactive"><iframe title="PIXEL BITE interactive browser demo" sandbox="allow-scripts allow-forms" loading="lazy" src="./portfolio-assets/pixel-bite-demo.html"></iframe></div><p class="pb-note">Interactive browser adaptation of the JavaFX project using its menu artwork, palette, and ordering rules. Sample data stays in this page. This demo does not process payments or run the JavaFX application.</p><div class="pb-stories"><section><h2>Context</h2><p>PIXEL BITE is a Java desktop food-ordering project with a JavaFX interface for customers, menu items, new orders, and order management.</p></section>
+<section><h2>The Goal</h2><p>Apply object-oriented programming concepts to an application that brings menu browsing, calorie information, and ordering into one workflow.</p></section>
+<section><h2>The Approach</h2><p>Separate customer, product, basket, and order logic into Java classes, then connect them through four JavaFX screens. A dark palette with pink, violet, and mint accents gives the application its game-inspired theme.</p></section>
+<section><h2>The Result</h2><p>A completed application for selecting food sizes and quantities, viewing calorie information, building orders, and managing customer and order records.</p></section></div>
+<section class="pb-tools"><h2>Tools &amp; Technologies</h2><ul><li>Java</li><li>JavaFX</li><li>Object-Oriented Programming</li><li>NetBeans</li></ul></section></div></dialog><script>
+(()=>{const modal=document.getElementById('food-detail'),trigger=document.querySelector('.pb-open');let previous;
+trigger.onclick=()=>{previous=document.body.style.overflow;modal.showModal();modal.scrollTop=0;document.body.style.overflow='hidden'};
+modal.querySelector('.pb-close').onclick=()=>modal.close();
+modal.addEventListener('close',()=>{document.body.style.overflow=previous||'';trigger.focus()});
+modal.addEventListener('click',e=>{if(e.target===modal){const b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()}});
+})();
+</script><script>
+(()=>{
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ if(!('IntersectionObserver' in window)||reduced.matches)return;
+ const cards=[...document.querySelectorAll('#skills .skill-card')];
+ const profile=document.querySelector('#about .profile-card');
+ const groups={skills:cards,about:[profile]};
+ let pending=null,timer;
+ function animate(list){
+  if(reduced.matches)return;
+  list.forEach(card=>card.classList.remove('arriving','waiting'));
+  if(list.length)void list[0].offsetWidth;
+  list.forEach((card,index)=>{
+   card.style.setProperty('--skill-delay',index*220+'ms');
+   card.classList.add('arriving');
+  });
+ }
+ const observer=new IntersectionObserver(entries=>{
+  const visible=entries.filter(entry=>entry.isIntersecting).map(entry=>entry.target);
+  [cards,[profile]].forEach(group=>{
+   const targets=group.filter(card=>visible.includes(card));
+   targets.forEach(card=>observer.unobserve(card));
+   if(group!==pending)animate(targets);
+  });
+ },{threshold:.15});
+ [...cards,profile].forEach(card=>{card.classList.add('waiting');observer.observe(card)});
+ function afterScroll(){
+  clearTimeout(timer);
+  timer=setTimeout(()=>{
+   const group=pending;
+   pending=null;
+   if(group)animate(group);
+  },160);
+ }
+ document.querySelectorAll('a[href="#skills"],a[href="#about"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+   if(reduced.matches||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   if(pending)pending.forEach(card=>card.classList.remove('waiting'));
+   pending=groups[link.hash.slice(1)];
+   pending.forEach(card=>{
+    observer.unobserve(card);
+    card.classList.remove('arriving');
+    card.classList.add('waiting');
+   });
+   afterScroll();
+  });
+ });
+ window.addEventListener('scroll',()=>{if(pending)afterScroll()},{passive:true});
+})();
+</script><script>
+(()=>{
+ const nav=document.querySelector('.site-nav');
+ if(!nav)return;
+ function measureNav(){
+  document.documentElement.style.setProperty('--site-nav-height',nav.offsetHeight+'px');
+ }
+ measureNav();
+ if('ResizeObserver' in window)new ResizeObserver(measureNav).observe(nav);
+ else addEventListener('resize',measureNav);
+
+ const nameLink=nav.querySelector('.nav-brand');
+ const source=document.querySelector('.glass-art picture source[type="image/webp"]');
+ if(!nameLink||!source)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let artwork, previousUrl, timer, pending=false;
+ function replay(){
+  pending=false;
+  if(reduced.matches)return;
+  if(!artwork){
+   const encoded=source.srcset.split(',')[1];
+   if(!encoded)return;
+   artwork=new Blob([Uint8Array.from(atob(encoded),character=>character.charCodeAt(0))],{type:'image/webp'});
+  }
+  const nextUrl=URL.createObjectURL(artwork);
+  source.srcset=nextUrl;
+  if(previousUrl)URL.revokeObjectURL(previousUrl);
+  previousUrl=nextUrl;
+ }
+ function afterScroll(){
+  clearTimeout(timer);
+  timer=setTimeout(replay,165);
+ }
+ nameLink.addEventListener('click',event=>{
+  if(reduced.matches||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  pending=true;
+  afterScroll();
+ });
+ addEventListener('scroll',()=>{if(pending)afterScroll()},{passive:true});
+})();
+</script></body></html>
