@@ -12,24 +12,33 @@
 .profile-degree .pnu-watermark{z-index:0;top:50%;transform:translateY(-50%);opacity:.52}
 .profile-degree > :is(span,h3,p){position:relative;z-index:1}
 html[data-palette="09"][data-theme="dark"]{
-  --bg:#633054;
-  --panel:#542846;
+  --bg:#7b2238;
+  --panel:#934058;
   --ink:#fff4fa;
   --text:#fff4fa;
   --muted:#f7e3f0;
-  --line:#d69bc2;
-  --deep:#643255;
-  --mid:#ab5b94;
-  --shine:#ffe1f2;
-  --rose:#f4bddc;
-  --mint:#bd74a6;
-  --lemon:#edb9de;
+  --line:#e2a5b5;
+  --deep:#612135;
+  --mid:#b85570;
+  --shine:#ffe2e9;
+  --rose:#f7bfd0;
+  --mint:#c7738a;
+  --lemon:#f3b9c8;
 }
 html[data-theme="dark"] body{
-  background:linear-gradient(135deg,#863a61,#8b4673 52%,#945486) fixed;
+  background:var(--bg);
 }
 html[data-theme="dark"] .profile-card .profile-degree{
-  background:linear-gradient(135deg,#713454,#82436f);
+  background:linear-gradient(135deg,#8c324a,#a44c63);
+}
+html[data-theme="dark"] .folder-work .folder .back,
+html[data-theme="dark"] .folder-work .folder .back::before{
+  background:#8f3a51;
+  border-color:var(--line);
+}
+html[data-theme="dark"] .folder-work .folder .front{
+  background:linear-gradient(145deg,#973b54,#b45d75);
+  border-color:var(--line);
 }
 html[data-theme="dark"] body[data-layout="gallery"] .folder-work .project>.meta{
   color:var(--muted);
