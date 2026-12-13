@@ -6,6 +6,12 @@
 <title>Layan Alhendi — Portfolio</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&amp;family=DM+Sans:wght@400;500&amp;family=Aref+Ruqaa:wght@400;700&amp;display=swap">
 <link rel="stylesheet" href="./portfolio-assets/portfolio.css">
+<style>
+.hero-name-replay{display:block;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:inherit;cursor:pointer}
+.hero-name-replay:focus-visible{outline:2px solid currentColor;outline-offset:6px;border-radius:5px}
+.profile-degree .pnu-watermark{z-index:0;top:50%;transform:translateY(-50%);opacity:.52}
+.profile-degree > :is(span,h3){position:relative;z-index:1}
+</style>
 </head>
 <body id="top" data-layout="gallery"><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="arrow090" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".32 .5 .18 0 0 .32 .5 .18 0 0 .32 .5 .18 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.2353 0.5255 0.6431 0.7412 0.8392 0.9608 0.9804 1.0000"/><feFuncG type="table" tableValues="0.0392 0.0863 0.1216 0.1490 0.4039 0.7176 0.8706 1.0000"/><feFuncB type="table" tableValues="0.0980 0.2157 0.3020 0.3725 0.5765 0.8275 0.9216 1.0000"/></feComponentTransfer></filter><filter id="logo090" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".32 .5 .18 0 0 .32 .5 .18 0 0 .32 .5 .18 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.5255 0.5255 0.5255 0.8980 0.8980 0.8980"/><feFuncG type="table" tableValues="0.0863 0.0863 0.0863 0.8745 0.8745 0.8745"/><feFuncB type="table" tableValues="0.2157 0.2157 0.2157 0.9804 0.9804 0.9804"/></feComponentTransfer></filter><filter id="arrow091" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".32 .5 .18 0 0 .32 .5 .18 0 0 .32 .5 .18 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.5255 0.7412 0.8078 0.8784 0.9608 0.9294 0.9882 1.0000"/><feFuncG type="table" tableValues="0.0863 0.1490 0.3216 0.5020 0.7176 0.7961 0.9294 1.0000"/><feFuncB type="table" tableValues="0.2157 0.3725 0.5098 0.6549 0.8275 0.9020 0.9569 1.0000"/></feComponentTransfer></filter><filter id="logo091" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".32 .5 .18 0 0 .32 .5 .18 0 0 .32 .5 .18 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.9608 0.9608 0.9608 0.5255 0.5255 0.5255"/><feFuncG type="table" tableValues="0.7176 0.7176 0.7176 0.0863 0.0863 0.0863"/><feFuncB type="table" tableValues="0.8275 0.8275 0.8275 0.2157 0.2157 0.2157"/></feComponentTransfer></filter></defs></svg>
 <div id="bar"></div>
@@ -15,7 +21,7 @@
   <button type="button" id="theme" aria-pressed="false" aria-label="Switch to dark theme">Dark</button></nav><div class="nav-space" aria-hidden="true"></div>
 
   <header class="hero" id="home">
-    <div class="hero-copy"><h1 id="name" aria-label="Layan Alhendi"><span>Layan</span><span>Alhendi</span></h1>
+    <div class="hero-copy"><h1 id="name"><button class="hero-name-replay" type="button" aria-label="Layan Alhendi" title="Replay the cursor animation"><span>Layan</span><span>Alhendi</span></button></h1>
     <p class="lead">I design interfaces and build applications.</p>
     <div class="btns">
       <a class="btn" href="#projects">Explore my work</a>
@@ -276,8 +282,10 @@ modal.addEventListener('click',e=>{if(e.target===modal){const b=modal.getBoundin
  else addEventListener('resize',measureNav);
 
  const nameLink=nav.querySelector('.nav-brand');
- const source=document.querySelector('.glass-art picture source[type="image/webp"]');
- if(!nameLink||!source)return;
+ const heroName=document.querySelector('.hero-name-replay');
+ let picture=document.querySelector('.glass-art picture');
+ const source=picture?.querySelector('source[type="image/webp"]');
+ if(!nameLink||!heroName||!source)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const originalSource=source.srcset;
  let artwork, previousUrl, timer, pending=false, replayId=0;
@@ -293,7 +301,10 @@ modal.addEventListener('click',e=>{if(e.target===modal){const b=modal.getBoundin
    const image=await artwork;
    if(id!==replayId||pending||reduced.matches)return;
    const nextUrl=URL.createObjectURL(image);
-   source.srcset=nextUrl;
+   const nextPicture=picture.cloneNode(true);
+   nextPicture.querySelector('source').srcset=nextUrl;
+   picture.replaceWith(nextPicture);
+   picture=nextPicture;
    if(previousUrl)URL.revokeObjectURL(previousUrl);
    previousUrl=nextUrl;
   }catch{
@@ -304,6 +315,10 @@ modal.addEventListener('click',e=>{if(e.target===modal){const b=modal.getBoundin
   clearTimeout(timer);
   timer=setTimeout(replay,165);
  }
+ heroName.addEventListener('click',()=>{
+  clearTimeout(timer);
+  void replay();
+ });
  nameLink.addEventListener('click',event=>{
   if(reduced.matches||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   pending=true;
